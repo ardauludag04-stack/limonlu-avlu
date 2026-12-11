@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limonlu Avlu – Kafe & Restoran</title>
+<meta name="claude:search" content="Bir kafe-restoran için örnek tanıtım web sitesi: limon ağaçlı bir avlu illüstrasyonu, kategorilere ayrılmış menü, çalışan rezervasyon formu, çalışma saatleri ve konum bölümü. Sarı, beyaz ve kiremit renklerinde, mobil uyumlu bir işletme sitesi şablonu; freelance portföy demosu olarak hazırlanmıştır.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sıcak, davetkâr, gün ışığı; bir Ege avlusunda kahvaltı.
+   IDEA: kireç badanalı avlu duvarı ve üstüne asılı el yazısı menü tahtası.
+   PICTURE: limon ağacı, masa, sandalyeler ve ışık zinciriyle avlu sahnesi.
+   COLOUR and TYPE: limon sarısı zemin, badana beyazı, kiremit vurgu; Rubik 800/400.
+   LAYOUT: tam genişlik bantlar; menü sekmeleri, tek sütun form, saatler + harita yan yana. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#14160f);--ink:light-dark(#20231a,#f1efe6);--soft:light-dark(#5d6152,#b9b8aa);--lemon:light-dark(#f5cf3b,#3b3313);--lemonInk:light-dark(#20231a,#f7e38c);--terra:light-dark(#c24f2c,#ec7d58);--card:light-dark(#ffffff,#1d2016);--line:light-dark(#e6e2d4,#323628);--olive:light-dark(#4a5a26,#a9c26a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4.4vw,44px)}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font:500 16px Rubik,sans-serif;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--terra);outline-offset:3px}
+.demo{font-size:13px;color:var(--soft)}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:10;background:var(--lemon);color:var(--lemonInk);border-bottom:1px solid color-mix(in srgb,var(--lemonInk) 15%,transparent)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;text-decoration:none;font-weight:500}
+.nav ul a:hover{background:color-mix(in srgb,var(--lemonInk) 10%,transparent)}
+@media(max-width:600px){.nav ul{width:100%;justify-content:space-between}.nav ul a{padding:0 6px;font-size:15px}}
+</style>
+<nav class="nav" aria-label="Ana menü">
+  <div class="wrap">
+    <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><ellipse cx="15" cy="16" rx="12" ry="10" fill="#f9e05a" stroke="currentColor" stroke-width="2"/><path d="M15 6c2-4 6-5 9-4-1 3-4 5-9 4z" fill="#5b7a2a"/></svg>Limonlu Avlu</a>
+    <ul>
+      <li><a href="#menu">Menü</a></li>
+      <li><a href="#rezervasyon">Rezervasyon</a></li>
+      <li><a href="#hakkimizda">Hakkımızda</a></li>
+      <li><a href="#iletisim">İletişim</a></li>
+    </ul>
+  </div>
+</nav>
+
+<style>
+.hero{background:var(--lemon);color:var(--lemonInk)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px);margin:0 0 18px}
+.hero p.lead{font-size:18px;max-width:30em;margin:0 0 26px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn.ghost{border-color:var(--lemonInk);color:var(--lemonInk)}
+.hero .btn:not(.ghost){background:var(--lemonInk);color:var(--lemon);border-color:var(--lemonInk)}
+.facts{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;font-size:15px}
+.facts b{display:block;font-size:20px}
+.scene{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 30px rgba(60,45,0,.18))}
+.sway{transform-origin:300px 360px;animation:sway 7s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(1.2deg)}}
+.glow{animation:glow 2.4s ease-in-out infinite alternate}
+@keyframes glow{to{opacity:.45}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Limon ağacının altında uzun kahvaltılar</h1>
+      <p class="lead">Taş avlumuzda serpme kahvaltı, ev yapımı ana yemekler ve günün tatlıları. Masanızı birkaç saniyede ayırtın.</p>
+      <div class="cta">
+        <a class="btn" href="#rezervasyon">Masa ayırt</a>
+        <a class="btn ghost" href="#menu">Menüyü gör</a>
+      </div>
+      <div class="facts">
+        <div><b>08:30–23:00</b>Her gün açık</div>
+        <div><b>40 kişilik</b>Avlu ve iç salon</div>
+        <div><b>Paket servis</b>Telefonla sipariş</div>
+      </div>
+      <p class="demo" style="margin-top:22px">Bu bir portföy demosudur. İşletme, fiyatlar ve iletişim bilgileri örnektir.</p>
+    </div>
+    <svg class="scene" viewBox="0 0 600 470" role="img" aria-label="Limon ağacı, masa ve ışık zinciri olan avlu illüstrasyonu">
+      <defs>
+        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#efe8d6"/></linearGradient>
+        <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a47c"/><stop offset="1" stop-color="#b9785a"/></linearGradient>
+        <radialGradient id="leaf" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#7d9b3a"/><stop offset="1" stop-color="#3f5a1e"/></radialGradient>
+        <radialGradient id="lem" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff07a"/><stop offset="1" stop-color="#e8b20e"/></radialGradient>
+        <g id="lemon"><ellipse rx="11" ry="9" fill="url(#lem)"/><ellipse rx="3" ry="2" cx="-4" cy="-3" fill="#fff" opacity=".6"/></g>
+        <g id="bulb"><line x1="0" y1="-8" x2="0" y2="0" stroke="#3a2f22" stroke-width="2"/><circle r="7" fill="#ffe9a3"/><circle r="12" fill="#ffe9a3" opacity=".35" class="glow"/></g>
+        <g id="chair"><rect x="-20" y="0" width="40" height="8" rx="3" fill="#2d5e8c"/><rect x="-20" y="-46" width="6" height="94" rx="3" fill="#2d5e8c"/><rect x="14" y="8" width="6" height="40" rx="3" fill="#24496d"/><rect x="-20" y="-40" width="6" height="8" fill="#5d8fbd"/></g>
+      </defs>
+      <rect x="0" y="0" width="600" height="340" rx="28" fill="url(#wall)"/>
+      <path d="M390 340V170a70 70 0 0 1 140 0v170z" fill="#2d5e8c"/>
+      <path d="M400 340V174a60 60 0 0 1 120 0v166z" fill="#3c76aa"/>
+      <circle cx="505" cy="260" r="5" fill="#f5cf3b"/>
+      <rect x="26" y="150" width="100" height="76" rx="8" fill="#22261a"/>
+      <text x="76" y="181" text-anchor="middle" fill="#f5cf3b" font-family="Rubik" font-weight="800" font-size="16">Günün</text>
+      <text x="76" y="203" text-anchor="middle" fill="#fff" font-family="Rubik" font-size="13">limonata</text>
+      <path d="M0 340h600v102a28 28 0 0 1-28 28H28a28 28 0 0 1-28-28z" fill="url(#floor)"/>
+      <path d="M0 380h600M0 420h600M120 340l-30 130M300 340v130M480 340l30 130" stroke="#a5654a" stroke-width="2" opacity=".5"/>
+      <path d="M20 40Q160 110 300 50T590 60" fill="none" stroke="#3a2f22" stroke-width="2"/>
+      <use href="#bulb" x="70" y="70"/><use href="#bulb" x="140" y="86"/><use href="#bulb" x="220" y="76"/><use href="#bulb" x="380" y="54"/><use href="#bulb" x="460" y="64"/><use href="#bulb" x="540" y="66"/>
+      <g class="sway">
+        <path d="M290 360c4-60-2-110 6-160" stroke="#6b4a2f" stroke-width="18" fill="none" stroke-linecap="round"/>
+        <path d="M296 260c-30-20-50-30-70-28M298 230c30-20 50-24 72-18" stroke="#6b4a2f" stroke-width="9" fill="none" stroke-linecap="round"/>
+        <circle cx="300" cy="170" r="118" fill="url(#leaf)"/>
+        <circle cx="210" cy="210" r="70" fill="#567a26"/>
+        <circle cx="390" cy="205" r="72" fill="#4a6b20"/>
+        <circle cx="270" cy="120" r="50" fill="#8aa845" opacity=".55"/>
+        <use href="#lemon" x="240" y="150"/><use href="#lemon" x="330" y="120"/><use href="#lemon" x="370" y="210"/><use href="#lemon" x="200" y="230"/><use href="#lemon" x="290" y="240"/><use href="#lemon" x="410" y="160"/><use href="#lemon" x="180" y="180"/><use href="#lemon" x="345" y="260"/>
+      </g>
+      <ellipse cx="300" cy="372" rx="70" ry="10" fill="#7d4a33" opacity=".35"/>
+      <use href="#chair" x="160" y="372"/>
+      <use href="#chair" transform="translate(440 372) scale(-1 1)"/>
+      <ellipse cx="300" cy="360" rx="120" ry="16" fill="#f7f3ea"/>
+      <rect x="180" y="356" width="240" height="10" fill="#e5ddca"/>
+      <rect x="294" y="366" width="12" height="70" fill="#3a2f22"/>
+      <rect x="262" y="432" width="76" height="8" rx="4" fill="#3a2f22"/>
+      <path d="M232 346h30l-4 14h-22z" fill="#fff" stroke="#c9bfa8"/><rect x="246" y="330" width="4" height="16" fill="#6b4a2f"/>
+      <ellipse cx="340" cy="352" rx="26" ry="6" fill="#fff" stroke="#c9bfa8"/><use href="#lemon" x="334" y="346" transform="scale(.6)" transform-origin="334 346"/>
+      <path d="M372 330h16v22h-16z" fill="#f5cf3b" opacity=".85" stroke="#c9bfa8"/>
+    </svg>
+  </div>
+</header>
+
+<style>
+.menu .wrap{display:grid;gap:26px}
+.menu-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px}
+.tabs button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:500 16px Rubik,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--terra);border-color:var(--terra);color:#fff}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:2px 40px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:16px 0;border-bottom:1px dashed var(--line)}
+.item h3{font-size:18px;font-weight:700}
+.item p{margin:0;color:var(--soft);font-size:15px;grid-column:1}
+.price{font-weight:700;white-space:nowrap;color:var(--terra)}
+.tag{display:inline-block;font-size:13px;font-weight:500;color:var(--olive);margin-left:6px}
+</style>
+<section class="menu band" id="menu">
+  <div class="wrap">
+    <div class="menu-head">
+      <h2>Menü</h2>
+      <p class="demo">Örnek fiyatlar, KDV dahil.</p>
+    </div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="items" id="items" role="tabpanel"></div>
+  </div>
+</section>
+
+<style>
+.about{background:var(--terra);color:#fff}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,56px);align-items:start}
+.about p{font-size:17px;max-width:34em;margin:16px 0 0}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px}
+.feat{background:rgba(255,255,255,.12);border-radius:18px;padding:20px}
+.feat svg{display:block;margin-bottom:12px}
+.feat h3{font-size:19px;margin-bottom:6px}
+.feat p{margin:0;font-size:15px;opacity:.92}
+@media(max-width:820px){.about .wrap{grid-template-columns:1fr}}
+</style>
+<section class="about band" id="hakkimizda">
+  <div class="wrap">
+    <div>
+      <h2>Mahallenin avlusu</h2>
+      <p>Eski bir taş evin avlusunu, sabah kahvaltısından akşam yemeğine kadar oturulacak bir yere çevirdik. Ürünlerimizi yakındaki üreticilerden alıyor, ekmeğimizi her sabah kendimiz pişiriyoruz.</p>
+    </div>
+    <div class="feats">
+      <div class="feat"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 26c0-9 6-16 14-16s14 7 14 16z" fill="#f5cf3b"/><rect x="4" y="26" width="32" height="6" rx="3" fill="#fff"/></svg><h3>Günlük ekmek</h3><p>Ekşi mayalı ekmek ve pişiler her sabah fırından.</p></div>
+      <div class="feat"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="22" r="13" fill="#9cc25a"/><path d="M20 9c2-5 7-6 10-5-1 4-5 6-10 5z" fill="#fff"/></svg><h3>Yerel üretici</h3><p>Peynir, zeytin ve sebzeler çevre köylerden.</p></div>
+      <div class="feat"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="14" width="28" height="20" rx="4" fill="#fff"/><path d="M12 14v-4a8 8 0 0 1 16 0v4" stroke="#f5cf3b" stroke-width="4" fill="none"/></svg><h3>Paket servis</h3><p>Kahvaltı tabakları ve tatlılar eve de geliyor.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.res .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px)}
+.res .intro p{color:var(--soft);font-size:17px;margin:16px 0 0}
+form{display:grid;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,32px)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:16px}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+input,select,textarea{font:16px Rubik,sans-serif;min-height:48px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:90px;resize:vertical}
+.err{color:var(--terra);font-size:13px;min-height:1em}
+.people{display:flex;gap:8px;flex-wrap:wrap}
+.people button{min-width:48px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:500 16px Rubik,sans-serif;cursor:pointer}
+.people button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.done{display:none;background:var(--lemon);color:var(--lemonInk);border-radius:22px;padding:clamp(18px,3vw,32px)}
+.done h3{font-size:26px;margin-bottom:10px}
+.done dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:16px 0 20px}
+.done dt{font-weight:500}.done dd{margin:0}
+.done .btn{background:var(--lemonInk);color:var(--lemon);border-color:var(--lemonInk)}
+.done .btn.ghost{background:transparent;color:var(--lemonInk)}
+@media(max-width:820px){.res .wrap{grid-template-columns:1fr}}
+</style>
+<section class="res band" id="rezervasyon">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Masa ayırtın</h2>
+      <p>Formu doldurun, talebinizi WhatsApp üzerinden iletin. 8 kişiden kalabalık gruplar için lütfen arayın.</p>
+      <p class="demo">Demo: Talep hiçbir yere kaydedilmez. Gerçek sitede bu form e-posta, panel ya da WhatsApp'a bağlanır.</p>
+    </div>
+    <div>
+      <form id="form" novalidate>
+        <div class="row">
+          <label>Ad soyad<input id="f-name" autocomplete="name" required><span class="err" id="e-name"></span></label>
+          <label>Telefon<input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx" required><span class="err" id="e-phone"></span></label>
+        </div>
+        <div class="row">
+          <label>Tarih<input id="f-date" type="date" required><span class="err" id="e-date"></span></label>
+          <label>Saat<select id="f-time"></select><span class="err" id="e-time"></span></label>
+        </div>
+        <div>
+          <span style="font-weight:500;font-size:15px" id="p-label">Kişi sayısı</span>
+          <div class="people" id="people" role="group" aria-labelledby="p-label"></div>
+        </div>
+        <label>Not (isteğe bağlı)<textarea id="f-note" placeholder="Doğum günü, bebek sandalyesi, avluda masa…"></textarea></label>
+        <button class="btn" type="submit">Rezervasyon talebi oluştur</button>
+      </form>
+      <div class="done" id="done" aria-live="polite">
+        <h3>Talebiniz hazır</h3>
+        <p style="margin:0">Aşağıdaki bilgileri WhatsApp'tan gönderdiğinizde onay mesajı alacaksınız.</p>
+        <dl id="summary"></dl>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn" id="wa" href="#">WhatsApp'tan gönder</a>
+          <button class="btn ghost" type="button" id="again">Düzenle</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--card);border-top:1px solid var(--line)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px)}
+.hours{list-style:none;padding:0;margin:20px 0}
+.hours li{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:10px}
+.hours li.today{background:var(--lemon);color:var(--lemonInk);font-weight:700}
+.hours span:last-child{white-space:nowrap}
+.addr{font-size:17px;margin:0 0 6px}
+.map{border-radius:22px;overflow:hidden;border:1px solid var(--line);display:grid}
+.map svg{width:100%;height:auto;display:block}
+.map .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px}
+@media(max-width:820px){.contact .wrap{grid-template-columns:1fr}}
+</style>
+<section class="contact band" id="iletisim">
+  <div class="wrap">
+    <div>
+      <h2>Bizi bulun</h2>
+      <ul class="hours" id="hours"></ul>
+      <p class="addr">Limon Sokak No: 12, Avlu Mahallesi</p>
+      <p class="addr">Telefon: 0 (555) 555 55 55</p>
+      <p class="demo">Adres ve telefon örnektir.</p>
+    </div>
+    <div class="map">
+      <svg viewBox="0 0 600 340" role="img" aria-label="Kafenin konumunu gösteren basit harita">
+        <rect width="600" height="340" fill="#eef0e2"/>
+        <path d="M0 250 Q200 230 300 260 T600 240 V340 H0z" fill="#b9d6e8"/>
+        <path d="M-10 120H610M150 -10V350M420 -10V350M0 40 L600 200" stroke="#fff" stroke-width="16"/>
+        <path d="M-10 120H610M150 -10V350M420 -10V350" stroke="#e1dcc8" stroke-width="2"/>
+        <rect x="180" y="140" width="80" height="60" rx="6" fill="#d7e3b5"/><rect x="440" y="20" width="120" height="80" rx="6" fill="#d7e3b5"/>
+        <rect x="30" y="140" width="100" height="70" rx="6" fill="#e7e1cf"/><rect x="300" y="140" width="100" height="70" rx="6" fill="#e7e1cf"/>
+        <g transform="translate(285 105)"><ellipse cy="34" rx="16" ry="5" fill="#000" opacity=".2"/><path d="M0 32C-18 10-20 0-20-8a20 20 0 0 1 40 0c0 8-2 18-20 40z" fill="#c24f2c"/><circle cy="-8" r="8" fill="#f5cf3b"/></g>
+        <text x="300" y="168" text-anchor="middle" font-family="Rubik" font-weight="700" font-size="15" fill="#20231a">Limonlu Avlu</text>
+      </svg>
+      <div class="bar"><span>Merkeze 5 dakika yürüme</span><a class="btn" href="https://www.google.com/maps" target="_blank" rel="noopener">Yol tarifi al</a></div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--ink);color:var(--bg)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:15px}
+.wa-fab{position:fixed;right:18px;bottom:18px;z-index:20;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+</style>
+<footer class="band">
+  <div class="wrap">
+    <span>© Limonlu Avlu · Kafe & Restoran</span>
+    <span>Instagram: @limonluavlu (örnek)</span>
+  </div>
+</footer>
+<a class="wa-fab" id="wa-fab" href="#" aria-label="WhatsApp ile yazın"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5l-.6-.4z"/></svg></a>
+
+<script>
+{
+// Gerçek sitede kendi numaranızla değiştirin (ülke kodu ile, boşluksuz).
+const PHONE='905555555555';
+const MENU={
+  'Kahvaltı':[
+    ['Serpme kahvaltı (2 kişilik)','Peynir tabağı, zeytin, reçeller, bal-kaymak, sigara böreği, yumurta, sınırsız çay',950,'En çok sevilen'],
+    ['Avlu tabağı','Tek kişilik kahvaltı tabağı, ekşi mayalı ekmekle',390],
+    ['Menemen','Köy yumurtası, domates, biber; isteğe göre soğanlı',240],
+    ['Pişi sepeti','Sıcak pişi, beyaz peynir ve ev reçeli',210]
+  ],
+  'Ana yemek':[
+    ['Limonlu tavuk','Fırında tavuk but, kekik, patates püresi',420],
+    ['Kuru köfte','Közlenmiş biber, domates ve pilav ile',450],
+    ['Mevsim salatası','Yeşillikler, keçi peyniri, ceviz, nar ekşisi',290,'Vejetaryen'],
+    ['Sebzeli makarna','Fesleğenli domates sosu, parmesan',330,'Vejetaryen']
+  ],
+  'Tatlı':[
+    ['Limonlu cheesecake','Ev yapımı limon sosu ile',230],
+    ['Fırın sütlaç','Tarçın ile',160],
+    ['Günün kurabiyesi','Kahvenin yanına iki adet',90]
+  ],
+  'İçecek':[
+    ['Ev yapımı limonata','Taze nane ile',120,'Avlunun favorisi'],
+    ['Türk kahvesi','Lokum ile',95],
+    ['Demlik çay (2 kişilik)','',140],
+    ['Filtre kahve','',110]
+  ]
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tl=n=>n.toLocaleString('tr-TR')+' ₺';
+const tabs=document.getElementById('tabs'),items=document.getElementById('items');
+const cats=Object.keys(MENU);
+function showCat(c){
+  tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.c===c));
+  items.innerHTML=MENU[c].map(([n,d,p,t])=>`<div class="item"><h3>${esc(n)}${t?`<span class="tag">${esc(t)}</span>`:''}</h3><span class="price">${tl(p)}</span>${d?`<p>${esc(d)}</p>`:''}</div>`).join('');
+}
+tabs.innerHTML=cats.map(c=>`<button role="tab" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showCat(b.dataset.c)});
+tabs.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const bs=[...tabs.querySelectorAll('button')];let i=bs.indexOf(document.activeElement);if(i<0)return;i=(i+(e.key==='ArrowRight'?1:-1)+bs.length)%bs.length;bs[i].focus();showCat(bs[i].dataset.c)});
+showCat(cats[0]);
+
+// Çalışma saatleri, bugünü vurgula
+const days=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'];
+const hrs=['08:30 – 23:00','08:30 – 23:00','08:30 – 23:00','08:30 – 23:00','08:30 – 24:00','08:00 – 24:00','08:00 – 23:00'];
+const todayIdx=(new Date().getDay()+6)%7;
+document.getElementById('hours').innerHTML=days.map((d,i)=>`<li class="${i===todayIdx?'today':''}"><span>${d}${i===todayIdx?' (bugün)':''}</span><span>${hrs[i]}</span></li>`).join('');
+
+// Form
+const pad=n=>String(n).padStart(2,'0');
+const now=new Date();
+const todayStr=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+const fDate=document.getElementById('f-date'),fTime=document.getElementById('f-time');
+fDate.min=todayStr;fDate.value=todayStr;
+function fillTimes(){
+  const isToday=fDate.value===todayStr,cur=now.getHours()*60+now.getMinutes()+30;
+  let opts=[];for(let m=8*60+30;m<=21*60+30;m+=30){if(isToday&&m<cur)continue;opts.push(`${pad(Math.floor(m/60))}:${pad(m%60)}`)}
+  const prev=fTime.value;
+  fTime.innerHTML=opts.length?opts.map(t=>`<option${t===prev?' selected':''}>${t}</option>`).join(''):'<option value="">Bugün için saat kalmadı</option>';
+}
+fDate.addEventListener('change',fillTimes);fillTimes();
+let people=2;const pp=document.getElementById('people');
+function drawPeople(){pp.innerHTML=[1,2,3,4,5,6,7,8].map(n=>`<button type="button" aria-pressed="${n===people}" data-n="${n}">${n}</button>`).join('')}
+pp.addEventListener('click',e=>{const b=e.target.closest('button');if(b){people=+b.dataset.n;drawPeople()}});drawPeople();
+
+const form=document.getElementById('form'),done=document.getElementById('done');
+const setErr=(id,m)=>{document.getElementById('e-'+id).textContent=m;return !m};
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=document.getElementById('f-name').value.trim();
+  const phone=document.getElementById('f-phone').value.replace(/\D/g,'');
+  let ok=setErr('name',name.length<3?'Lütfen adınızı ve soyadınızı yazın.':'');
+  ok=setErr('phone',!/^0?5\d{9}$/.test(phone)?'Geçerli bir cep telefonu girin (05xx…).':'')&&ok;
+  ok=setErr('date',!fDate.value||fDate.value<todayStr?'Bugün ya da sonraki bir tarih seçin.':'')&&ok;
+  ok=setErr('time',!fTime.value?'Lütfen başka bir gün seçin.':'')&&ok;
+  if(!ok){form.querySelector('.err:not(:empty)')?.previousElementSibling?.focus();return}
+  const [y,mo,d]=fDate.value.split('-').map(Number);
+  const dateTxt=new Date(y,mo-1,d).toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long'});
+  const note=document.getElementById('f-note').value.trim();
+  const rows=[['Ad',name],['Telefon',document.getElementById('f-phone').value.trim()],['Tarih',dateTxt],['Saat',fTime.value],['Kişi',people+' kişi']];
+  if(note)rows.push(['Not',note]);
+  document.getElementById('summary').innerHTML=rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
+  const msg='Merhaba, rezervasyon yapmak istiyorum.\n'+rows.map(([k,v])=>`${k}: ${v}`).join('\n');
+  document.getElementById('wa').href=`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;
+  form.style.display='none';done.style.display='block';done.querySelector('h3').focus?.();
+});
+document.getElementById('again').addEventListener('click',()=>{done.style.display='none';form.style.display='grid'});
+document.getElementById('wa-fab').href=`https://wa.me/${PHONE}?text=${encodeURIComponent('Merhaba, bilgi almak istiyorum.')}`;
+}
+</script>
+</body>
+</html>
